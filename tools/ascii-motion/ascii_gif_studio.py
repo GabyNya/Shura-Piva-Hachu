@@ -130,7 +130,7 @@ def convert(input_path, output_path, mode="truecolor", cols=60, rows=40,
         input_path,
     ]
     print(f"Converting with mode={mode}, cols={cols}...")
-    result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
     if result.stdout:
         print(result.stdout.strip())
     if result.returncode != 0:
@@ -154,7 +154,7 @@ def convert(input_path, output_path, mode="truecolor", cols=60, rows=40,
                     "ffmpeg", "-y", "-i", tmp_gif,
                     "-vf", f"scale={out_w}:{corrected_h}:flags=lanczos",
                     tmp_fixed
-                ], capture_output=True, timeout=120)
+                ], capture_output=True, timeout=300)
                 os.replace(tmp_fixed, tmp_gif)
 
     # Step 3: Apply gradient (if requested)
@@ -169,7 +169,7 @@ def convert(input_path, output_path, mode="truecolor", cols=60, rows=40,
             subprocess.run([
                 "ffmpeg", "-y", "-i", tmp_gif,
                 os.path.join(tmp_dir, "frame_%04d.png")
-            ], capture_output=True, timeout=60)
+            ], capture_output=True, timeout=300)
 
             # Get frame rate
             result = subprocess.run([
