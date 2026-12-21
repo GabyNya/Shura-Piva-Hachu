@@ -60,81 +60,115 @@ func _show_intro_if_needed() -> void:
  intro.popup_centered(Vector2i(470, 300))
 
 func _build_ui() -> void:
- var bg := TextureRect.new()
- bg.texture = load("res://assets/backgrounds/kitchen.png")
- bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
- bg.stretch_mode = TextureRect.STRETCH_SCALE
- bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
- add_child(bg)
- var shade := ColorRect.new()
- shade.color = Color(0.08, 0.025, 0.06, 0.24)
- shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
- add_child(shade)
- var root := VBoxContainer.new()
- root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
- root.add_theme_constant_override("separation", 10)
- root.offset_left = 18
- root.offset_right = -18
- root.offset_top = 20
- root.offset_bottom = -20
- add_child(root)
- var top := HBoxContainer.new()
- root.add_child(top)
- coin_label = _label("Пивкоїни: 0", 22, Color("fff0e9"))
- top.add_child(coin_label)
- var spacer := Control.new()
- spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- top.add_child(spacer)
- var cherry_label := _label("Вишеньки: %d" % cherries, 18, Color("ff769d"))
- cherry_label.name = "CherryLabel"
- top.add_child(cherry_label)
- var title := _label("ШУРА: ПІВА ХАЧУ", 27, Color("ffb4c8"))
- title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
- root.add_child(title)
- var room := Control.new()
- room.size_flags_vertical = Control.SIZE_EXPAND_FILL
- root.add_child(room)
- shura = TextureRect.new()
- shura.texture = load("res://assets/characters/shura_idle.png")
- shura.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
- shura.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- shura.anchor_left = 0.12
- shura.anchor_right = 0.88
- shura.anchor_top = 0.06
- shura.anchor_bottom = 0.92
- room.add_child(shura)
- var tap := Button.new()
- tap.text = "ПОГЛАДИТИ / ПІДТРИМАТИ ШУРУ"
- tap.custom_minimum_size.y = 62
- _style_button(tap)
- tap.pressed.connect(_tap_shura)
- root.add_child(tap)
- line_label = _label("«%s»" % last_line, 20, Color("fff0e9"))
- line_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
- root.add_child(line_label)
- status_label = _label("Затишна кухня. Шура трохи сонна.", 15, Color("f4cb77"))
- status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
- root.add_child(status_label)
- var actions := HBoxContainer.new()
- root.add_child(actions)
- var shop := Button.new()
- shop.text = "Крамниця"
- shop.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- _style_button(shop)
- shop.pressed.connect(_open_shop)
- actions.add_child(shop)
- var fish := Button.new()
- fish.text = "Погодувати"
- fish.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- _style_button(fish)
- fish.pressed.connect(_feed)
- actions.add_child(fish)
- var save := Button.new()
- save.text = "Зберегти"
- save.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- _style_button(save)
- save.pressed.connect(_save_game)
- actions.add_child(save)
+	var bg := TextureRect.new()
+	bg.texture = load("res://assets/backgrounds/kitchen.png")
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var shade := ColorRect.new()
+	shade.color = Color(0.055, 0.018, 0.045, 0.30)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(shade)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 18)
+	margin.add_theme_constant_override("margin_right", 18)
+	margin.add_theme_constant_override("margin_top", 14)
+	margin.add_theme_constant_override("margin_bottom", 14)
+	add_child(margin)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 14)
+	margin.add_child(columns)
+	var left := PanelContainer.new()
+	left.custom_minimum_size.x = 180
+	left.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.035, 0.075, 0.88)))
+	columns.add_child(left)
+	var left_box := VBoxContainer.new()
+	left_box.add_theme_constant_override("separation", 9)
+	left.add_child(left_box)
+	var portrait_title := _label("ШУРА", 24, Color("ffb4c8"))
+	portrait_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	left_box.add_child(portrait_title)
+	var portrait := TextureRect.new()
+	portrait.texture = load("res://assets/characters/shura_idle.png")
+	portrait.custom_minimum_size = Vector2(140, 175)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	left_box.add_child(portrait)
+	coin_label = _label("Пивкоїни: 0", 18, Color("fff0e9"))
+	left_box.add_child(coin_label)
+	var cherry_label := _label("Вишеньки: %d" % cherries, 16, Color("ff769d"))
+	cherry_label.name = "CherryLabel"
+	left_box.add_child(cherry_label)
+	left_box.add_child(_label("Дружба: %d/10" % friendship, 16, Color("f4cb77")))
+	var save := Button.new()
+	save.text = "Зберегти"
+	_style_button(save)
+	save.pressed.connect(_save_game)
+	left_box.add_child(save)
+	var center := VBoxContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	center.add_theme_constant_override("separation", 7)
+	columns.add_child(center)
+	var title := _label("ШУРА: ПІВА ХАЧУ", 26, Color("ffb4c8"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	center.add_child(title)
+	var room := Control.new()
+	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	room.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	center.add_child(room)
+	shura = TextureRect.new()
+	shura.texture = load("res://assets/characters/shura_idle.png")
+	shura.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shura.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	shura.anchor_left = 0.18
+	shura.anchor_right = 0.82
+	shura.anchor_top = 0.0
+	shura.anchor_bottom = 1.0
+	room.add_child(shura)
+	var tap := Button.new()
+	tap.text = "ПОГЛАДИТИ / ПІДТРИМАТИ ШУРУ"
+	tap.custom_minimum_size.y = 46
+	_style_button(tap)
+	tap.pressed.connect(_tap_shura)
+	center.add_child(tap)
+	line_label = _label("«%s»" % last_line, 18, Color("fff0e9"))
+	line_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	center.add_child(line_label)
+	status_label = _label("Затишна кухня. Шура трохи сонна.", 14, Color("f4cb77"))
+	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	center.add_child(status_label)
+	var right := PanelContainer.new()
+	right.custom_minimum_size.x = 180
+	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.035, 0.075, 0.88)))
+	columns.add_child(right)
+	var right_box := VBoxContainer.new()
+	right_box.add_theme_constant_override("separation", 10)
+	right.add_child(right_box)
+	var actions_title := _label("ВЗАЄМОДІЯ", 20, Color("ffb4c8"))
+	actions_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	right_box.add_child(actions_title)
+	var feed := Button.new()
+	feed.text = "Погодувати"
+	_style_button(feed)
+	feed.pressed.connect(_feed)
+	right_box.add_child(feed)
+	var shop := Button.new()
+	shop.text = "Крамниця"
+	_style_button(shop)
+	shop.pressed.connect(_open_shop)
+	right_box.add_child(shop)
+	var mood := _label("Шура сьогодні трохи сонна, але рада компанії.", 14, Color("fff0e9"))
+	mood.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	right_box.add_child(mood)
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right_box.add_child(spacer)
+	right_box.add_child(_label("НІЧ • ЗАТИШНА КУХНЯ", 12, Color("f4cb77")))
 
 func _label(value: String, size: int, color: Color) -> Label:
  var label := Label.new()
