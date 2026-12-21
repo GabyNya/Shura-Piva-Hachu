@@ -1,7 +1,9 @@
-# ART DIRECTION
-- Style: high-detail original HD pixel art, not chibi. Adult human proportions, expressive face, multi-tone cherry hair, defined clothing folds and deliberate outlines.
-- Shura: long straight saturated cherry hair, blunt fringe, warm expressive face, natural proportions, cream home shirt with tiny cherry motifs, dark skirt and leggings.
-- Kitchen: grandmother's old home; worn patterned wallpaper, plank floor, old fridge and magnets, cabinets, preserves, cups, radio, clock, cherry curtains, tablecloth, dried fish, bottles, opener, warm lamp, houseplant and rainy city window.
+# ART DIRECTION — LANDSCAPE UPDATE
+- Orientation: landscape, 960x540 reference viewport; adapt panels to safe areas and aspect ratios.
+- Visual target: the user-approved cozy night kitchen concept: detailed anime/pixel-art hybrid, deep burgundy shadows, warm amber lamps, cool moonlit window, cherry-red hair, rich texture and layered décor.
+- Layout: left status/portrait rail, large central Shura + kitchen stage, right interaction rail; dialogue near the bottom of the central stage.
+- Shura: adult young woman, long straight saturated cherry/burgundy hair, expressive sleepy eyes, cream cherry-print home shirt, natural proportions; not chibi.
+- Kitchen: grandmother's old home, patterned wallpaper, fridge magnets, cabinets and jars, stove, kettle, table, snacks, warm lamp, moonlit/rainy window, plant and radio.
 - Palette: #160D16, #8D2347, #541A32, #FF769D, #F4CB77, #FFF0E9.
-- Rendering: nearest-neighbor textures; avoid blur, bilinear scaling, flat placeholder rectangles and emoji.
-- Assets are generated deterministically by python3 tools/generate_assets.py using Pillow.
+- Keep UI text and controls native and functional; concept art is a visual target, not a flattened screenshot.
+- Assets remain locally generated with Python/Pillow; no paid image generation is required.
