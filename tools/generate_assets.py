@@ -86,6 +86,7 @@ if __name__=='__main__':
     (ROOT/'assets/backgrounds').mkdir(parents=True,exist_ok=True)
     (ROOT/'assets/characters').mkdir(parents=True,exist_ok=True)
     (ROOT/'assets/ui').mkdir(parents=True,exist_ok=True)
+    (ROOT/'assets/audio').mkdir(parents=True,exist_ok=True)
     kitchen()
     for k,n in [('idle','shura_idle'),('blink','shura_blink'),('happy','shura_happy'),('eat','shura_eat')]: shura(k).save(ROOT/f'assets/characters/{n}.png')
     icon=Image.new('RGBA',(256,256),'#541a32'); d=ImageDraw.Draw(icon); d.ellipse((48,25,208,185),fill='#982747',outline='#ff769d',width=7); d.text((78,195),'ШУРА',font=font(28),fill='#fff0e9'); icon.save(ROOT/'assets/ui/icon.png')
