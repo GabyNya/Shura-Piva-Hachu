@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ascii-motion-converter
+    runtime: docker
+    dockerfilePath: ./tools/ascii-motion/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
