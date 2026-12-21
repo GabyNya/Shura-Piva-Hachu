@@ -9,6 +9,7 @@ from flask import Flask, jsonify, render_template, request, send_file
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from werkzeug.utils import secure_filename
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 CONVERTER = BASE_DIR / "ascii_gif_studio.py"
@@ -19,6 +20,7 @@ GRADIENTS = {"fire", "cyberpunk", "sunset", "ocean", "vapor", "matrix", "coffee"
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 limiter = Limiter(get_remote_address, app=app, default_limits=[])
 
 
@@ -97,8 +99,16 @@ def convert():
 
         try:
             duration, width, height = probe_media(source)
+            normalized = work / "normalized.mp4"
+            normalize_command = [
+                "ffmpeg", "-y", "-i", str(source), "-t", str(MAX_DURATION_SECONDS),
+                "-vf", "fps=12,scale=w='min(960,iw)':h='min(960,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+                "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
+                str(normalized)
+            ]
+            subprocess.run(normalize_command, capture_output=True, text=True, timeout=35, check=True)
             command = [
-                sys.executable, str(CONVERTER), "convert", str(source),
+                sys.executable, str(CONVERTER), "convert", str(normalized),
                 "-o", str(output), "--cols", str(cols),
                 "--gradient", gradient, "--direction", direction,
                 "--strength", str(strength), "--mode", "truecolor"
