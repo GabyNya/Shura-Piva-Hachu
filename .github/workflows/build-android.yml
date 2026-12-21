@@ -79,7 +79,7 @@ jobs:
           mkdir -p android/build
           unzip -q -o "$HOME/godot/templates/templates/android_source.zip" -d android/build
           # Godot checks the template version marker in res://android/, not res://android/build/.
-          printf '%s\\n' "${GODOT_VERSION}.stable" > android/.build_version
+          printf '%s\n' "${GODOT_VERSION}.stable" > android/.build_version
           test -f android/build/build.gradle
           test "$(cat android/.build_version)" = "${GODOT_VERSION}.stable"
       - name: Create temporary debug keystore
