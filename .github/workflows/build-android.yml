@@ -78,7 +78,9 @@ jobs:
           test -s "$HOME/godot/templates/templates/android_source.zip"
           mkdir -p android/build
           unzip -q -o "$HOME/godot/templates/templates/android_source.zip" -d android/build
+          printf '%s\n' "${GODOT_VERSION}.stable" > android/build/.build_version
           test -f android/build/build.gradle
+          test "$(cat android/build/.build_version)" = "${GODOT_VERSION}.stable"
       - name: Create temporary debug keystore
         run: mkdir -p "$HOME/.android" && keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: Export debug APK
