@@ -106,4 +106,25 @@
 <!-- warm highlights -->
 <ellipse cx="850" cy="420" rx="430" ry="410" fill="url(#lamp)" opacity=".22"/>
 <g fill="#ffe0ae" opacity=".75"><circle cx="300" cy="200" r="3"/><circle cx="900" cy="80" r="3"/><circle cx="980" cy="700" r="3"/><circle cx="500" cy="700" r="2"/><circle cx="1450" cy="520" r="3"/></g>
+
+<!-- Extra illustration pass: cabinet bevels, jars, rain, tile shine and table checks. -->
+<g fill="none" stroke-linecap="round">
+ <path d="M1070 55H1190M1255 55H1380M1445 55H1570" stroke="#e5b18a" stroke-width="5" opacity=".38"/>
+ <path d="M1070 315H1200M1240 315H1390M1430 315H1580" stroke="#201923" stroke-width="8" opacity=".55"/>
+ <path d="M390 110V520M730 110V520M560 110V520" stroke="#a4b1d8" stroke-width="4" opacity=".22"/>
+ <path d="M400 150L390 190M445 180L435 220M680 130L670 175M710 230L700 275" stroke="#b7c7e9" stroke-width="3" opacity=".48"/>
+ <path d="M625 155Q660 220 625 300M670 130Q700 210 675 275" stroke="#f1b3b6" stroke-width="5" opacity=".25"/>
+ <path d="M640 250Q760 190 840 220M900 180Q1010 210 1060 290M610 500Q580 610 620 740M1080 480Q1130 610 1100 735" stroke="#f65d88" stroke-width="8" opacity=".30"/>
+ <path d="M710 700Q760 665 810 700M900 700Q960 660 1015 700" stroke="#f5a1b1" stroke-width="5" opacity=".25"/>
+ <path d="M0 815H1664M0 880H1664" stroke="#f5c3b3" stroke-width="3" opacity=".22"/>
+</g>
+<g fill="#f4c6a5" opacity=".45">
+ <circle cx="1120" cy="400" r="4"/><circle cx="1180" cy="460" r="3"/><circle cx="1300" cy="420" r="4"/>
+ <circle cx="1460" cy="395" r="3"/><circle cx="1510" cy="530" r="4"/><circle cx="540" cy="560" r="3"/>
+</g>
+<g fill="#b52f58" stroke="#f5b1b0" stroke-width="3">
+ <circle cx="815" cy="650" r="12"/><circle cx="842" cy="666" r="12"/>
+ <path d="M828 640Q828 625 840 620" fill="none" stroke="#76915c" stroke-width="4"/>
+</g>
+
 </svg>
