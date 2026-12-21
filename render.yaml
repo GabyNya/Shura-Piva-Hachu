@@ -2,8 +2,10 @@ services:
   - type: web
     name: ascii-motion-converter
     runtime: docker
+    plan: free
+    region: frankfurt
+    branch: ascii-motion-tool
     dockerfilePath: ./tools/ascii-motion/Dockerfile
     dockerContext: .
-    plan: free
     healthCheckPath: /health
     autoDeploy: true
