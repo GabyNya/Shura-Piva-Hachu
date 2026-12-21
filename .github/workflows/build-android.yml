@@ -1,0 +1,74 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.5.1
+  APK_NAME: Shura-Piva-Hachu-v0.1.0.apk
+
+jobs:
+  android-debug:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android platform and build tools
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "cmdline-tools;latest" "ndk;28.1.13356709"
+      - name: Install Godot and export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          curl -L --fail "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
+          unzip -q "$HOME/godot/godot.zip" -d "$HOME/godot"
+          chmod +x "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          echo "$HOME/godot" >> "$GITHUB_PATH"
+          curl -L --fail "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o "$HOME/godot/templates.tpz"
+          unzip -q "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
+          cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+      - name: Configure Android SDK paths
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+      - name: Generate game assets
+        run: |
+          python3 -m pip install pillow
+          python3 tools/generate_assets.py
+      - name: Test economy
+        run: python3 tests/test_economy.py
+      - name: Import project resources
+        run: "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --editor --path . --import"
+      - name: Validate project scripts
+        run: "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --editor --quit"
+      - name: Create temporary debug keystore
+        run: mkdir -p "$HOME/.android" && keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+      - name: Export debug APK
+        run: |
+          mkdir -p build
+          "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" --headless --path . --export-debug "Android" "build/${APK_NAME}"
+      - name: Verify APK
+        run: test -s "build/${APK_NAME}"
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shura-Piva-Hachu-v0.1.0-android
+          path: build/${{ env.APK_NAME }}
+          if-no-files-found: error
+          retention-days: 30
