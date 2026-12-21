@@ -26,6 +26,8 @@ if not exist ".venv\Scripts\python.exe" (
   if errorlevel 1 goto failed
 )
 
+set "PATH=%CD%\.venv\Scripts;%PATH%"
+
 echo Installing or updating required packages...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip
 ".venv\Scripts\python.exe" -m pip install -r "tools\ascii-motion\requirements.txt"
