@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10090c">
+  <meta name="description" content="Перетворюй відео та GIF на кольорову ASCII-анімацію.">
+  <title>ASCII MOTION — Video to ASCII</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">A<span>:</span></span><span>ASCII<span class="brand-muted">MOTION</span></span></a>
+      <span class="status"><i></i> VIDEO CONVERTER</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR VIDEO, REIMAGINED</div>
+      <h1>TURN MOTION<br><em>INTO CHARACTERS.</em></h1>
+      <p>Завантаж відео або GIF — отримай живу ASCII-анімацію з кольоровим градієнтом.</p>
+    </section>
+
+    <form id="converter" class="workspace">
+      <section class="panel upload-panel">
+        <div class="section-heading"><span class="step">01</span><div><h2>Джерело</h2><p>Обери файл зі свого пристрою</p></div></div>
+        <label class="dropzone" id="dropzone" for="media">
+          <input id="media" name="media" type="file" accept="video/*,.gif,.mkv,.avi" required>
+          <span class="upload-icon">↑</span>
+          <strong id="file-title">Торкнись, щоб вибрати файл</strong>
+          <span id="file-subtitle">GIF, MP4, MOV, WEBM, MKV · до 30 МБ</span>
+          <span class="browse">ОБРАТИ ФАЙЛ</span>
+        </label>
+        <div class="limits">До 20 секунд · максимальна роздільна здатність 1920×1920</div>
+      </section>
+
+      <section class="panel settings-panel">
+        <div class="section-heading"><span class="step">02</span><div><h2>Налаштування</h2><p>Налаштуй характер своєї анімації</p></div></div>
+        <div class="setting">
+          <label for="gradient">Кольорова палітра</label>
+          <select id="gradient" name="gradient">
+            <option value="fire" selected>FIRE — червоний / помаранчевий</option>
+            <option value="cyberpunk">CYBERPUNK — рожевий / блакитний</option>
+            <option value="sunset">SUNSET — захід сонця</option>
+            <option value="ocean">OCEAN — синій / бірюзовий</option>
+            <option value="vapor">VAPOR — фіолетовий</option>
+            <option value="matrix">MATRIX — зелений</option>
+            <option value="coffee">COFFEE — теплий коричневий</option>
+            <option value="gruvbox">GRUVBOX — ретро</option>
+          </select>
+        </div>
+        <div class="setting">
+          <div class="range-head"><label for="cols">Деталізація</label><output id="cols-value">64 символи</output></div>
+          <input id="cols" name="cols" type="range" min="32" max="100" value="64" step="4">
+          <div class="range-scale"><span>Менше деталей</span><span>Більше деталей</span></div>
+        </div>
+        <div class="setting">
+          <label for="direction">Напрямок градієнта</label>
+          <select id="direction" name="direction">
+            <option value="diagonal" selected>Діагональний</option>
+            <option value="horizontal">Горизонтальний</option>
+            <option value="vertical">Вертикальний</option>
+            <option value="radial">Радіальний</option>
+          </select>
+        </div>
+        <div class="setting">
+          <div class="range-head"><label for="strength">Інтенсивність кольору</label><output id="strength-value">90%</output></div>
+          <input id="strength" name="strength" type="range" min="0" max="100" value="90" step="5">
+        </div>
+        <label class="toggle-row"><span><strong>Рухомий градієнт</strong><small>Кольори плавно змінюються між кадрами</small></span><input type="checkbox" name="animate" checked><i class="toggle"></i></label>
+      </section>
+
+      <section class="action-area">
+        <button id="submit" type="submit"><span>ПЕРЕТВОРИТИ НА ASCII</span><b>↗</b></button>
+        <p>Обробка відбувається на сервері. Завантажений файл видаляється після завершення.</p>
+      </section>
+    </form>
+
+    <section id="progress" class="result panel hidden" aria-live="polite">
+      <div class="spinner"></div><div><h2>Створюємо анімацію…</h2><p>Не закривай сторінку, поки триває обробка.</p></div>
+    </section>
+    <section id="error" class="error hidden" role="alert"></section>
+    <section id="success" class="success panel hidden">
+      <div class="success-top"><span class="success-icon">✓</span><div><h2>ASCII-анімація готова</h2><p>Твій результат уже можна зберегти.</p></div></div>
+      <img id="result-preview" alt="Попередній перегляд ASCII GIF">
+      <a id="download" class="download" href="#" download="ascii-motion.gif">ЗАВАНТАЖИТИ GIF <span>↓</span></a>
+    </section>
+
+    <footer><span>ASCII MOTION</span><span>MADE FOR MOTION · NOT STILL IMAGES</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
