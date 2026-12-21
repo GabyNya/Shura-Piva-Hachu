@@ -29,7 +29,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools,platforms;android-35,build-tools;35.0.0,ndk;28.1.13356709'
+          packages: |\n            platform-tools\n            platforms;android-35\n            build-tools;35.0.0\n            ndk;28.1.13356709
           accept-android-sdk-licenses: true
       - name: Install Godot and export templates
         shell: bash
