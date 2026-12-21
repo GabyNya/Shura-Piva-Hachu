@@ -1,3 +1,4 @@
+import io
 import json
 import os
 import subprocess
@@ -111,7 +112,7 @@ def convert():
             if not output.exists() or output.stat().st_size == 0:
                 raise RuntimeError("Конвертер не створив GIF.")
             response = send_file(
-                output, mimetype="image/gif", as_attachment=True,
+                io.BytesIO(output.read_bytes()), mimetype="image/gif", as_attachment=True,
                 download_name="ascii-motion.gif", max_age=0
             )
             response.headers["X-Source-Duration"] = str(round(duration, 2))
