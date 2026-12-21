@@ -60,116 +60,160 @@ func _show_intro_if_needed() -> void:
  intro.popup_centered(Vector2i(470, 300))
 
 func _build_ui() -> void:
+	# Full-bleed illustrated kitchen: interface follows the approved reference layout.
 	var bg := TextureRect.new()
 	bg.texture = load("res://assets/backgrounds/kitchen_scene.svg")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var shade := ColorRect.new()
-	shade.color = Color(0.055, 0.018, 0.045, 0.30)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 18)
-	margin.add_theme_constant_override("margin_right", 18)
-	margin.add_theme_constant_override("margin_top", 14)
-	margin.add_theme_constant_override("margin_bottom", 14)
-	add_child(margin)
-	var columns := HBoxContainer.new()
-	columns.add_theme_constant_override("separation", 14)
-	margin.add_child(columns)
-	var left := PanelContainer.new()
-	left.custom_minimum_size.x = 180
-	left.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.035, 0.075, 0.88)))
-	columns.add_child(left)
-	var left_box := VBoxContainer.new()
-	left_box.add_theme_constant_override("separation", 9)
-	left.add_child(left_box)
-	var portrait_title := _label("ШУРА", 24, Color("ffb4c8"))
-	portrait_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	left_box.add_child(portrait_title)
+
+	var vignette := ColorRect.new()
+	vignette.color = Color(0.035, 0.012, 0.04, 0.10)
+	vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(vignette)
+
+	# Top-left character card.
+	var profile := PanelContainer.new()
+	profile.position = Vector2(12, 10)
+	profile.custom_minimum_size = Vector2(245, 76)
+	profile.add_theme_stylebox_override("panel", _panel_style(Color(0.12, 0.035, 0.085, 0.88)))
+	add_child(profile)
+	var profile_row := HBoxContainer.new()
+	profile_row.add_theme_constant_override("separation", 10)
+	profile.add_child(profile_row)
 	var portrait := TextureRect.new()
 	portrait.texture = load("res://assets/characters/shura_portrait.svg")
-	portrait.custom_minimum_size = Vector2(140, 175)
+	portrait.custom_minimum_size = Vector2(62, 62)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	left_box.add_child(portrait)
-	coin_label = _label("Пивкоїни: 0", 18, Color("fff0e9"))
-	left_box.add_child(coin_label)
-	var cherry_label := _label("Вишеньки: %d" % cherries, 16, Color("ff769d"))
-	cherry_label.name = "CherryLabel"
-	left_box.add_child(cherry_label)
-	left_box.add_child(_label("Дружба: %d/10" % friendship, 16, Color("f4cb77")))
-	var save := Button.new()
-	save.text = "Зберегти"
-	_style_button(save)
-	save.pressed.connect(_save_game)
-	left_box.add_child(save)
-	var center := VBoxContainer.new()
-	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	center.add_theme_constant_override("separation", 7)
-	columns.add_child(center)
-	var title := _label("ШУРА: ПІВА ХАЧУ", 26, Color("ffb4c8"))
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	center.add_child(title)
-	var room := Control.new()
-	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	room.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	center.add_child(room)
-	shura = TextureRect.new()
-	shura.texture = load("res://assets/characters/shura_idle.png")
-	shura.visible = false
-	shura.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shura.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	shura.anchor_left = 0.18
-	shura.anchor_right = 0.82
-	shura.anchor_top = 0.0
-	shura.anchor_bottom = 1.0
-	room.add_child(shura)
-	var tap := Button.new()
-	tap.text = "ПОГЛАДИТИ / ПІДТРИМАТИ ШУРУ"
-	tap.custom_minimum_size.y = 46
-	_style_button(tap)
-	tap.pressed.connect(_tap_shura)
-	center.add_child(tap)
-	line_label = _label("«%s»" % last_line, 18, Color("fff0e9"))
-	line_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	center.add_child(line_label)
-	status_label = _label("Затишна кухня. Шура трохи сонна.", 14, Color("f4cb77"))
-	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	center.add_child(status_label)
-	var right := PanelContainer.new()
-	right.custom_minimum_size.x = 180
-	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.035, 0.075, 0.88)))
-	columns.add_child(right)
-	var right_box := VBoxContainer.new()
-	right_box.add_theme_constant_override("separation", 10)
-	right.add_child(right_box)
-	var actions_title := _label("ВЗАЄМОДІЯ", 20, Color("ffb4c8"))
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	profile_row.add_child(portrait)
+	var profile_stats := VBoxContainer.new()
+	profile_stats.add_theme_constant_override("separation", 2)
+	profile_row.add_child(profile_stats)
+	var name_label := _label("Шура", 20, Color("fff0e9"))
+	profile_stats.add_child(name_label)
+	var heart_label := _label("♥  100 / 100", 15, Color("ff769d"))
+	profile_stats.add_child(heart_label)
+	var friendship_label := _label("☺  %d / 10 дружби" % friendship, 13, Color("f4cb77"))
+	friendship_label.name = "FriendshipLabel"
+	profile_stats.add_child(friendship_label)
+
+	# Currency strip at the top-right.
+	var wallet := PanelContainer.new()
+	wallet.position = Vector2(590, 12)
+	wallet.custom_minimum_size = Vector2(285, 48)
+	wallet.add_theme_stylebox_override("panel", _panel_style(Color(0.12, 0.035, 0.085, 0.91)))
+	add_child(wallet)
+	var wallet_row := HBoxContainer.new()
+	wallet_row.add_theme_constant_override("separation", 12)
+	wallet.add_child(wallet_row)
+	coin_label = _label("🍺 %s" % str(int(coins)), 20, Color("fff0e9"))
+	coin_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	wallet_row.add_child(coin_label)
+	var gem_label := _label("♦ %d" % cherries, 19, Color("d9a1ff"))
+	gem_label.name = "CherryLabel"
+	wallet_row.add_child(gem_label)
+
+	# Right-side actions, matching the reference's vertical stack.
+	var actions := PanelContainer.new()
+	actions.position = Vector2(790, 82)
+	actions.custom_minimum_size = Vector2(158, 330)
+	actions.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.025, 0.075, 0.84)))
+	add_child(actions)
+	var action_box := VBoxContainer.new()
+	action_box.add_theme_constant_override("separation", 7)
+	actions.add_child(action_box)
+	var actions_title := _label("ВЗАЄМОДІЯ", 14, Color("ffb4c8"))
 	actions_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	right_box.add_child(actions_title)
+	action_box.add_child(actions_title)
+	var beer := Button.new()
+	beer.text = "🍺 Дати пиво"
+	_style_button(beer)
+	beer.pressed.connect(_give_beer)
+	action_box.add_child(beer)
 	var feed := Button.new()
-	feed.text = "Погодувати"
+	feed.text = "🍴 Годувати"
 	_style_button(feed)
 	feed.pressed.connect(_feed)
-	right_box.add_child(feed)
+	action_box.add_child(feed)
+	var play := Button.new()
+	play.text = "🎮 Грати разом"
+	_style_button(play)
+	play.pressed.connect(_tap_shura)
+	action_box.add_child(play)
+	var rest := Button.new()
+	rest.text = "☾ Відпочинок"
+	_style_button(rest)
+	rest.pressed.connect(_rest_shura)
+	action_box.add_child(rest)
 	var shop := Button.new()
-	shop.text = "Крамниця"
+	shop.text = "♧ Магазин"
 	_style_button(shop)
 	shop.pressed.connect(_open_shop)
-	right_box.add_child(shop)
-	var mood := _label("Шура сьогодні трохи сонна, але рада компанії.", 14, Color("fff0e9"))
-	mood.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	right_box.add_child(mood)
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right_box.add_child(spacer)
-	right_box.add_child(_label("НІЧ • ЗАТИШНА КУХНЯ", 12, Color("f4cb77")))
+	action_box.add_child(shop)
+	var achievements := Button.new()
+	achievements.text = "🏆 Досягнення"
+	_style_button(achievements)
+	achievements.pressed.connect(func(): _show_status("Досягнення Шури скоро відкриються." ))
+	action_box.add_child(achievements)
+
+	# Dialogue box at the lower-left.
+	var dialogue := PanelContainer.new()
+	dialogue.position = Vector2(24, 424)
+	dialogue.custom_minimum_size = Vector2(360, 100)
+	dialogue.add_theme_stylebox_override("panel", _panel_style(Color(0.075, 0.025, 0.07, 0.90)))
+	add_child(dialogue)
+	var dialogue_box := VBoxContainer.new()
+	dialogue_box.add_theme_constant_override("separation", 4)
+	dialogue.add_child(dialogue_box)
+	var speaker := _label("Шура  ♡", 17, Color("ff769d"))
+	dialogue_box.add_child(speaker)
+	line_label = _label("«%s»" % last_line, 18, Color("fff0e9"))
+	line_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialogue_box.add_child(line_label)
+	status_label = _label("Тиха ніч на бабусиній кухні.", 12, Color("f4cb77"))
+	dialogue_box.add_child(status_label)
+
+	# Night clock / manual save at lower-right.
+	var time_panel := PanelContainer.new()
+	time_panel.position = Vector2(790, 458)
+	time_panel.custom_minimum_size = Vector2(158, 58)
+	time_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.12, 0.035, 0.085, 0.91)))
+	add_child(time_panel)
+	var time_row := HBoxContainer.new()
+	time_row.add_theme_constant_override("separation", 8)
+	time_panel.add_child(time_row)
+	var night := _label("☾ Ніч\n23:17", 16, Color("fff0e9"))
+	time_row.add_child(night)
+	var save := Button.new()
+	save.text = "↻"
+	_style_button(save)
+	save.pressed.connect(_save_game)
+	time_row.add_child(save)
+
+func _show_status(message: String) -> void:
+	if is_instance_valid(status_label):
+		status_label.text = message
+
+func _give_beer() -> void:
+	if coins < 25:
+		_show_status("Шура хоче пива, але потрібно 25 пивкоїнів.")
+		return
+	coins -= 25
+	friendship = mini(10, friendship + 1)
+	last_line = "піва хачу. дякую ♥"
+	if is_instance_valid(line_label):
+		line_label.text = "«%s»" % last_line
+	_show_status("Шура задоволено усміхається. Дружба +1.")
+	_update_labels()
+
+func _rest_shura() -> void:
+	_show_status("Шура вмощується зручніше й заплющує очі.")
+	last_line = "я вже сплю"
+	if is_instance_valid(line_label):
+		line_label.text = "«%s»" % last_line
 
 func _label(value: String, size: int, color: Color) -> Label:
  var label := Label.new()
@@ -182,7 +226,8 @@ func _label(value: String, size: int, color: Color) -> Label:
  return label
 
 func _style_button(button: Button) -> void:
- button.add_theme_font_size_override("font_size", 17)
+ button.custom_minimum_size = Vector2(0, 39)
+ button.add_theme_font_size_override("font_size", 14)
  button.add_theme_color_override("font_color", Color("fff0e9"))
  button.add_theme_color_override("font_hover_color", Color("ffb4c8"))
  button.add_theme_stylebox_override("normal", _panel_style(Color("541a32")))
@@ -194,6 +239,9 @@ func _panel_style(color: Color) -> StyleBoxFlat:
  style.bg_color = color
  style.border_color = Color("ff769d")
  style.set_border_width_all(2)
+ style.shadow_color = Color(0.02, 0.005, 0.025, 0.65)
+ style.shadow_size = 5
+ style.shadow_offset = Vector2(0, 3)
  style.set_corner_radius_all(8)
  style.content_margin_left = 10
  style.content_margin_right = 10
@@ -271,10 +319,13 @@ func _tick() -> void:
 
 func _update_labels() -> void:
  if is_instance_valid(coin_label):
-  coin_label.text = "Пивкоїни: %s" % str(int(coins))
+  coin_label.text = "🍺 %s" % str(int(coins))
  var cherry := find_child("CherryLabel", true, false)
  if cherry is Label:
-  cherry.text = "Вишеньки: %d" % cherries
+  cherry.text = "♦ %d" % cherries
+ var friendship_node := find_child("FriendshipLabel", true, false)
+ if friendship_node is Label:
+  friendship_node.text = "☺  %d / 10 дружби" % friendship
 
 func _save_game() -> void:
  var data := {"version": 1, "coins": coins, "cherries": cherries, "total_taps": total_taps, "friendship": friendship, "tap_power": tap_power, "passive_rate": passive_rate, "saved_at": int(Time.get_unix_time_from_system())}
