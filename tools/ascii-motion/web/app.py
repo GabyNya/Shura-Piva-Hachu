@@ -6,27 +6,22 @@ import tempfile
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request, send_file
-from flask_limiter import Limiter
-from flask_limiter.util import get_remote_address
 from werkzeug.utils import secure_filename
-from werkzeug.middleware.proxy_fix import ProxyFix
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 CONVERTER = BASE_DIR / "ascii_gif_studio.py"
 ALLOWED_EXTENSIONS = {".gif", ".mp4", ".mov", ".webm", ".mkv", ".avi"}
-MAX_DURATION_SECONDS = 10
-MAX_UPLOAD_BYTES = 30 * 1024 * 1024
+MAX_DURATION_SECONDS = 120
+MAX_UPLOAD_BYTES = 1024 * 1024 * 1024
 GRADIENTS = {"fire", "cyberpunk", "sunset", "ocean", "vapor", "matrix", "coffee", "gruvbox"}
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
-app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
-limiter = Limiter(get_remote_address, app=app, default_limits=[])
 
 
 @app.errorhandler(413)
 def too_large(_error):
-    return jsonify(error="Файл завеликий. Максимальний розмір — 30 МБ."), 413
+    return jsonify(error="Файл завеликий. Максимальний розмір — 1 ГБ."), 413
 
 
 def probe_media(path: Path):
@@ -48,9 +43,7 @@ def probe_media(path: Path):
     if duration <= 0:
         raise ValueError("Не вдалося визначити тривалість файлу.")
     if duration > MAX_DURATION_SECONDS:
-        raise ValueError(f"Поки що підтримуються ролики до {MAX_DURATION_SECONDS} секунд. Твій файл: {duration:.1f} с.")
-    if width > 1280 or height > 1280:
-        raise ValueError("Завелика роздільна здатність. Максимум — 1280×1280.")
+        raise ValueError(f"Максимальна тривалість — {MAX_DURATION_SECONDS} секунд. Твій файл: {duration:.1f} с.")
     return duration, width, height
 
 
@@ -65,7 +58,6 @@ def health():
 
 
 @app.post("/convert")
-@limiter.limit("5 per hour")
 def convert():
     uploaded = request.files.get("media")
     if not uploaded or not uploaded.filename:
@@ -106,7 +98,7 @@ def convert():
                 "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
                 str(normalized)
             ]
-            subprocess.run(normalize_command, capture_output=True, text=True, timeout=35, check=True)
+            subprocess.run(normalize_command, capture_output=True, text=True, timeout=180, check=True)
             command = [
                 sys.executable, str(CONVERTER), "convert", str(normalized),
                 "-o", str(output), "--cols", str(cols),
@@ -115,7 +107,7 @@ def convert():
             ]
             if request.form.get("animate") == "on":
                 command.append("--animate")
-            subprocess.run(command, capture_output=True, text=True, timeout=100, check=True)
+            subprocess.run(command, capture_output=True, text=True, timeout=1800, check=True)
             if not output.exists() or output.stat().st_size == 0:
                 raise RuntimeError("Конвертер не створив GIF.")
             response = send_file(
@@ -126,7 +118,7 @@ def convert():
             response.headers["X-Source-Size"] = f"{width}x{height}"
             return response
         except subprocess.TimeoutExpired:
-            return jsonify(error="Обробка зайняла забагато часу. Спробуй коротший ролик або меншу ширину ASCII."), 504
+            return jsonify(error="Обробка перевищила 30 хвилин. Спробуй зменшити деталізацію або тривалість відео."), 504
         except subprocess.CalledProcessError as exc:
             detail = (exc.stderr or exc.stdout or "").strip()
             app.logger.error("ASCII converter failed: %s", detail[-3000:])
@@ -139,4 +131,4 @@ def convert():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))
+    app.run(host="127.0.0.1", port=8000, debug=False, threaded=True)
