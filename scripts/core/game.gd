@@ -61,7 +61,7 @@ func _show_intro_if_needed() -> void:
 
 func _build_ui() -> void:
 	var bg := TextureRect.new()
-	bg.texture = load("res://assets/backgrounds/kitchen.png")
+	bg.texture = load("res://assets/backgrounds/kitchen_scene.svg")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -92,7 +92,7 @@ func _build_ui() -> void:
 	portrait_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	left_box.add_child(portrait_title)
 	var portrait := TextureRect.new()
-	portrait.texture = load("res://assets/characters/shura_idle.png")
+	portrait.texture = load("res://assets/characters/shura_portrait.svg")
 	portrait.custom_minimum_size = Vector2(140, 175)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -122,6 +122,7 @@ func _build_ui() -> void:
 	center.add_child(room)
 	shura = TextureRect.new()
 	shura.texture = load("res://assets/characters/shura_idle.png")
+	shura.visible = false
 	shura.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shura.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	shura.anchor_left = 0.18
