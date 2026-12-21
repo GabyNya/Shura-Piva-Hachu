@@ -1,1 +1,1 @@
-Trigger Android CI after updating SDK package installation.
+Trigger Android CI after fixing package list parsing.
