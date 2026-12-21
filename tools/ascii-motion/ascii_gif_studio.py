@@ -46,40 +46,36 @@ def lerp_color(colors, t):
 
 def apply_gradient(frame, gradient_colors, direction="horizontal",
                    shift=0.0, strength=0.7):
-    """Apply a color gradient tint to a frame image."""
-    w, h = frame.size
-    pixels = frame.load()
+    """Apply a gradient using NumPy arrays (much faster than per-pixel Python loops)."""
+    import numpy as np
 
-    for y in range(h):
-        for x in range(w):
-            r, g, b = pixels[x, y][:3]
+    arr = np.asarray(frame.convert("RGB"), dtype=np.float32)
+    h, w = arr.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    if direction == "horizontal":
+        t = (xx / max(1, w) + shift) % 1.0
+    elif direction == "vertical":
+        t = (yy / max(1, h) + shift) % 1.0
+    elif direction == "diagonal":
+        t = ((xx / max(1, w) + yy / max(1, h)) / 2 + shift) % 1.0
+    elif direction == "radial":
+        cx, cy = w / 2, h / 2
+        max_dist = max(1.0, math.sqrt(cx * cx + cy * cy))
+        t = (np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / max_dist + shift) % 1.0
+    else:
+        t = (xx / max(1, w) + shift) % 1.0
 
-            brightness = (r + g + b) / 3
-            if brightness < 15:
-                continue
+    stops = np.asarray(gradient_colors, dtype=np.float32)
+    scaled = np.clip(t, 0, 1) * (len(stops) - 1)
+    idx = np.minimum(scaled.astype(np.int32), len(stops) - 2)
+    frac = (scaled - idx)[..., None]
+    colors = stops[idx] * (1.0 - frac) + stops[idx + 1] * frac
 
-            if direction == "horizontal":
-                t = ((x / w) + shift) % 1.0
-            elif direction == "vertical":
-                t = ((y / h) + shift) % 1.0
-            elif direction == "diagonal":
-                t = (((x / w) + (y / h)) / 2 + shift) % 1.0
-            elif direction == "radial":
-                cx, cy = w / 2, h / 2
-                dist = math.sqrt((x - cx)**2 + (y - cy)**2)
-                max_dist = math.sqrt(cx**2 + cy**2)
-                t = (dist / max_dist + shift) % 1.0
-            else:
-                t = (x / w + shift) % 1.0
-
-            gr, gg, gb = lerp_color(gradient_colors, t)
-            lum = brightness / 255.0
-            nr = int(gr * lum * strength + r * (1 - strength))
-            ng = int(gg * lum * strength + g * (1 - strength))
-            nb = int(gb * lum * strength + b * (1 - strength))
-            pixels[x, y] = (min(255, nr), min(255, ng), min(255, nb))
-
-    return frame
+    brightness = arr.mean(axis=2, keepdims=True)
+    lum = brightness / 255.0
+    tinted = colors * lum * strength + arr * (1.0 - strength)
+    tinted = np.where(brightness < 15, arr, tinted)
+    return Image.fromarray(np.clip(tinted, 0, 255).astype(np.uint8), "RGB")
 
 
 # ---------------------------------------------------------------------------
