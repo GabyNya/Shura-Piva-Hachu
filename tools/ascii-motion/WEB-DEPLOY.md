@@ -27,10 +27,11 @@ The service is configured for Render's free web-service tier. Free instances may
 ## Limits and privacy
 
 - Upload limit: 30 MB.
-- Maximum source duration: 20 seconds.
-- Maximum source dimensions: 1920×1920.
+- Maximum source duration: 10 seconds.
+- Maximum source dimensions: 1280×1280.
 - Supported inputs: GIF, MP4, MOV, WEBM, MKV, AVI.
 - Output: animated GIF.
+- Each client IP is limited to 5 conversions per hour.
 - Uploaded and generated files are kept in a temporary directory and removed after the response finishes; the app does not keep a user media library.
 
 For a public deployment, add rate limiting and abuse protection before sharing the URL widely. A free shared instance is not suitable for untrusted high-volume traffic.
