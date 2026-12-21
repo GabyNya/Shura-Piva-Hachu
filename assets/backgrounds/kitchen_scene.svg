@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="936" viewBox="0 0 1664 936">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#261b30"/><stop offset=".55" stop-color="#563044"/><stop offset="1" stop-color="#9a5860"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#70402f"/><stop offset="1" stop-color="#2e2029"/></linearGradient>
+ <linearGradient id="cab" x2="0" y2="1"><stop stop-color="#87503d"/><stop offset="1" stop-color="#392632"/></linearGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#111d3b"/><stop offset="1" stop-color="#4d557b"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#fff2c5" stop-opacity=".95"/><stop offset=".45" stop-color="#ffbf78" stop-opacity=".35"/><stop offset="1" stop-color="#ff9d6a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hair" x2=".9" y2="1"><stop stop-color="#f04d78"/><stop offset=".35" stop-color="#9d204b"/><stop offset=".75" stop-color="#4c1735"/><stop offset="1" stop-color="#1c1428"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#ffe0d0"/><stop offset="1" stop-color="#c98286"/></linearGradient>
+ <linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#332a3a"/><stop offset="1" stop-color="#100f1d"/></linearGradient>
+ <pattern id="wallpaper" width="62" height="62" patternUnits="userSpaceOnUse"><path d="M31 5 Q44 18 31 31 Q18 44 31 57 M5 31 Q18 18 31 31 Q44 44 57 31" fill="none" stroke="#d18b91" stroke-opacity=".16" stroke-width="2"/><circle cx="31" cy="31" r="3" fill="#f2c0a0" opacity=".22"/></pattern>
+ <pattern id="tiles" width="70" height="55" patternUnits="userSpaceOnUse"><rect width="70" height="55" fill="#6c4550"/><path d="M0 0H70V55H0Z" fill="none" stroke="#d18b91" stroke-opacity=".45" stroke-width="3"/><path d="M8 8L62 47M62 8L8 47" stroke="#3c2b3d" stroke-opacity=".4"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<!-- night kitchen -->
+<rect width="1664" height="936" fill="url(#wall)"/><rect width="1664" height="650" fill="url(#wallpaper)"/>
+<rect y="650" width="1664" height="286" fill="url(#wood)"/>
+<path d="M0 690H1664M0 790H1664M0 890H1664" stroke="#c18462" stroke-opacity=".25" stroke-width="5"/>
+<path d="M180 650L120 936M520 650L470 936M890 650L930 936M1280 650L1350 936" stroke="#211a25" stroke-opacity=".55" stroke-width="5"/>
+<!-- window and moon -->
+<rect x="350" y="78" width="420" height="470" rx="8" fill="#211b2b" stroke="#b77b83" stroke-width="16"/>
+<rect x="369" y="97" width="382" height="432" fill="url(#window)"/>
+<circle cx="490" cy="210" r="64" fill="#d7d9ef" opacity=".14" filter="url(#soft)"/><circle cx="490" cy="210" r="34" fill="#f0e9d8"/>
+<circle cx="477" cy="195" r="30" fill="#c5c9dd" opacity=".35"/>
+<g fill="#f7d5a7"><circle cx="410" cy="145" r="3"/><circle cx="550" cy="130" r="2"/><circle cx="660" cy="185" r="3"/><circle cx="710" cy="280" r="2"/><circle cx="430" cy="320" r="2"/></g>
+<path d="M369 420L430 360L488 395L550 330L620 410L690 350L751 414V529H369Z" fill="#27324c"/>
+<g fill="#ffd18a" opacity=".75"><rect x="412" y="390" width="12" height="30"/><rect x="445" y="405" width="10" height="25"/><rect x="590" y="390" width="12" height="28"/><rect x="635" y="410" width="10" height="22"/></g>
+<path d="M355 80Q320 220 355 560L395 560Q370 300 405 90Z" fill="#87334f"/><path d="M760 80Q800 260 760 560L720 560Q755 290 710 90Z" fill="#87334f"/>
+<path d="M365 110Q420 150 390 310M750 110Q700 160 735 320" fill="none" stroke="#d56b80" stroke-width="7" opacity=".45"/>
+<!-- cabinets right -->
+<g stroke="#281b29" stroke-width="12">
+ <rect x="1040" y="20" width="560" height="315" rx="8" fill="url(#cab)"/>
+ <path d="M1225 20V335M1415 20V335" stroke="#2b1c2a" stroke-width="10"/>
+ <rect x="1060" y="42" width="145" height="265" fill="none" stroke="#bd8062" stroke-width="5"/>
+ <rect x="1245" y="42" width="145" height="265" fill="none" stroke="#bd8062" stroke-width="5"/>
+ <rect x="1435" y="42" width="145" height="265" fill="none" stroke="#bd8062" stroke-width="5"/>
+</g>
+<g fill="#e1bd8b" opacity=".65"><rect x="1195" y="150" width="9" height="62" rx="4"/><rect x="1378" y="150" width="9" height="62" rx="4"/><rect x="1565" y="150" width="9" height="62" rx="4"/></g>
+<!-- shelves and jars -->
+<path d="M1030 345H1650V365H1030Z" fill="#2b1c28"/><path d="M1030 352H1650" stroke="#d08c67" stroke-width="5"/>
+<g stroke="#d5ad83" stroke-width="3">
+ <g fill="#7b5360"><rect x="1080" y="270" width="48" height="75" rx="8"/><rect x="1140" y="285" width="45" height="60" rx="8"/><rect x="1270" y="275" width="50" height="70" rx="8"/><rect x="1340" y="285" width="45" height="60" rx="8"/><rect x="1460" y="270" width="50" height="75" rx="8"/><rect x="1530" y="285" width="45" height="60" rx="8"/></g>
+ <g fill="#d5b78b"><rect x="1085" y="264" width="38" height="10" rx="3"/><rect x="1145" y="279" width="35" height="10" rx="3"/><rect x="1275" y="269" width="40" height="10" rx="3"/><rect x="1345" y="279" width="35" height="10" rx="3"/><rect x="1465" y="264" width="40" height="10" rx="3"/><rect x="1535" y="279" width="35" height="10" rx="3"/></g>
+</g>
+<!-- backsplash -->
+<rect x="1010" y="380" width="654" height="245" fill="url(#tiles)"/>
+<!-- stove -->
+<rect x="1110" y="590" width="460" height="275" rx="15" fill="#382936" stroke="#c18a83" stroke-width="10"/>
+<rect x="1130" y="610" width="420" height="100" rx="8" fill="#20202d" stroke="#8d6570" stroke-width="6"/>
+<g fill="#171622" stroke="#bd8b80" stroke-width="5"><circle cx="1190" cy="750" r="28"/><circle cx="1290" cy="750" r="28"/><circle cx="1390" cy="750" r="28"/><circle cx="1490" cy="750" r="28"/></g>
+<rect x="1190" y="790" width="300" height="54" rx="6" fill="#b56e75" opacity=".85"/>
+<!-- hanging utensils -->
+<path d="M1025 390V520M1070 390V520M1585 390V520" stroke="#29202b" stroke-width="8"/>
+<g fill="#302330" stroke="#b98a7c" stroke-width="4"><path d="M1008 450Q1025 420 1042 450L1038 510H1012Z"/><path d="M1052 430Q1070 410 1088 430L1084 515H1056Z"/><path d="M1568 430Q1585 410 1602 430L1598 515H1572Z"/></g>
+<!-- lamp -->
+<ellipse cx="850" cy="185" rx="290" ry="230" fill="url(#lamp)"/>
+<path d="M850 0V50" stroke="#30202b" stroke-width="8"/><path d="M730 58Q850 0 970 58L930 140H770Z" fill="#d5a36e" stroke="#422832" stroke-width="9"/><ellipse cx="850" cy="59" rx="120" ry="30" fill="#ffe9ba"/>
+<!-- plant -->
+<path d="M40 710H175L158 865H58Z" fill="#8a4f4b" stroke="#d39b83" stroke-width="6"/>
+<g stroke="#567b58" stroke-width="13" fill="#789260"><path d="M105 720Q20 600 20 555Q110 590 105 720Z"/><path d="M110 720Q160 560 225 540Q205 655 110 720Z"/><path d="M100 720Q35 660 0 660Q35 735 100 720Z"/><path d="M120 720Q190 650 245 680Q205 750 120 720Z"/></g>
+<!-- fridge -->
+<rect x="20" y="245" width="260" height="455" rx="18" fill="#b8a3a1" stroke="#382c3b" stroke-width="15"/>
+<rect x="34" y="260" width="232" height="425" rx="10" fill="#c9b8b1"/>
+<path d="M34 500H266" stroke="#76616b" stroke-width="8"/><rect x="240" y="380" width="9" height="68" rx="4" fill="#66515a"/><rect x="240" y="540" width="9" height="68" rx="4" fill="#66515a"/>
+<g transform="rotate(-5 135 355)"><rect x="75" y="315" width="115" height="82" fill="#e9d5bd" stroke="#9d5262" stroke-width="5"/><text x="132" y="350" font-size="22" text-anchor="middle" fill="#5a263b" font-family="sans-serif">Пиво =</text><text x="132" y="378" font-size="22" text-anchor="middle" fill="#5a263b" font-family="sans-serif">щастя ♥</text></g>
+<g fill="#9b4b63" stroke="#422737" stroke-width="4"><rect x="58" y="280" width="42" height="58" rx="6" transform="rotate(-8 58 280)"/><rect x="170" y="275" width="42" height="58" rx="6" transform="rotate(7 170 275)"/><circle cx="105" cy="430" r="22"/><rect x="185" y="415" width="46" height="55" rx="5"/></g>
+<!-- counter -->
+<path d="M0 690H1664V735H0Z" fill="#68402f" stroke="#2b202b" stroke-width="10"/>
+<!-- seated Shura silhouette / hair back -->
+<path d="M590 690Q520 510 570 300Q590 110 820 95Q1060 90 1110 330Q1170 520 1125 760L1030 810H630Z" fill="url(#hair)" stroke="#241528" stroke-width="16"/>
+<path d="M620 370Q570 550 600 750M1050 300Q1140 520 1100 760" fill="none" stroke="#e34a75" stroke-width="18" opacity=".55"/>
+<!-- body and blouse -->
+<path d="M650 575Q720 520 795 545Q850 565 900 545Q1000 520 1080 590L1150 825Q980 900 610 835Z" fill="url(#shirt)" stroke="#171421" stroke-width="14"/>
+<path d="M760 565Q820 620 890 565L940 820H720Z" fill="#f0d4ca" opacity=".9"/>
+<!-- neck / face -->
+<path d="M785 420H935V575Q865 640 790 570Z" fill="url(#skin)" stroke="#6b3547" stroke-width="8"/>
+<ellipse cx="860" cy="330" rx="180" ry="205" fill="url(#skin)" stroke="#351d31" stroke-width="12"/>
+<!-- face shadows and blush -->
+<ellipse cx="745" cy="410" rx="44" ry="23" fill="#ef8c9c" opacity=".35"/><ellipse cx="975" cy="410" rx="44" ry="23" fill="#ef8c9c" opacity=".35"/>
+<!-- eyes -->
+<path d="M735 335Q780 290 830 335Q790 385 742 350Z" fill="#fff0e6" stroke="#3b2034" stroke-width="8"/>
+<ellipse cx="785" cy="340" rx="20" ry="27" fill="#a51f50"/><ellipse cx="790" cy="330" rx="8" ry="11" fill="#fff4e9"/>
+<path d="M885 335Q940 290 985 335Q940 385 890 350Z" fill="#fff0e6" stroke="#3b2034" stroke-width="8"/>
+<ellipse cx="935" cy="340" rx="20" ry="27" fill="#a51f50"/><ellipse cx="940" cy="330" rx="8" ry="11" fill="#fff4e9"/>
+<path d="M730 310Q780 278 831 315M884 315Q938 278 990 310" fill="none" stroke="#3a1b30" stroke-width="16" stroke-linecap="round"/>
+<path d="M845 390Q855 400 865 390" fill="none" stroke="#a65b69" stroke-width="6"/>
+<path d="M830 430Q865 458 900 425Q880 485 845 470Q828 455 830 430Z" fill="#70263e" stroke="#482235" stroke-width="6"/>
+<path d="M842 438Q866 448 890 436" fill="none" stroke="#ffe0d8" stroke-width="7"/>
+<!-- hair bangs and side locks -->
+<path d="M680 330Q660 150 820 120Q1010 105 1040 300Q1000 250 970 230Q950 305 920 320Q915 255 890 215Q870 300 840 320Q825 250 795 220Q780 295 750 320Q730 260 710 245Z" fill="url(#hair)" stroke="#28152b" stroke-width="10"/>
+<path d="M710 210Q760 145 820 145M840 165Q930 150 980 230M700 400Q640 550 665 760M1010 400Q1085 560 1080 780" fill="none" stroke="#e34d77" stroke-width="10" opacity=".55"/>
+<path d="M975 210L1010 180L1030 220" fill="none" stroke="#1b1827" stroke-width="13"/>
+<!-- arm resting on table -->
+<path d="M735 580Q685 600 660 660Q645 710 705 730L780 680Q800 630 770 590Z" fill="url(#skin)" stroke="#49263a" stroke-width="9"/>
+<path d="M710 620Q680 660 710 685" fill="none" stroke="#f8d6c8" stroke-width="10" opacity=".7"/>
+<!-- tablecloth foreground -->
+<path d="M0 760Q420 730 830 775Q1250 735 1664 760V936H0Z" fill="#8e4557" stroke="#2b1d2c" stroke-width="12"/>
+<path d="M0 815H1664M0 880H1664M200 760V936M400 760V936M600 760V936M800 760V936M1000 760V936M1200 760V936M1400 760V936M1600 760V936" stroke="#e5a18f" stroke-opacity=".35" stroke-width="7"/>
+<!-- food plate and glass -->
+<ellipse cx="1050" cy="870" rx="160" ry="45" fill="#d7b9a6" stroke="#49313d" stroke-width="10"/><ellipse cx="1050" cy="855" rx="120" ry="25" fill="#8c414a"/>
+<g fill="#b95e5b" stroke="#5d303b" stroke-width="5"><ellipse cx="980" cy="850" rx="34" ry="20"/><ellipse cx="1035" cy="840" rx="34" ry="20"/><ellipse cx="1090" cy="852" rx="34" ry="20"/></g>
+<path d="M1270 710H1370L1355 865H1285Z" fill="#b6d7df" fill-opacity=".25" stroke="#e9d7cb" stroke-width="8"/><path d="M1280 760H1360V850H1280Z" fill="#d58b43" opacity=".8"/>
+<!-- bottle -->
+<path d="M250 550H315V605L345 650V900H220V650L250 605Z" fill="#542d26" stroke="#211a24" stroke-width="10"/><rect x="252" y="520" width="60" height="40" rx="8" fill="#34212a" stroke="#c18b62" stroke-width="5"/><rect x="232" y="700" width="100" height="105" fill="#d4aa75" stroke="#3b252c" stroke-width="6"/><text x="282" y="760" text-anchor="middle" font-size="28" font-weight="bold" fill="#40242b" font-family="sans-serif">ПИВО</text>
+<!-- warm highlights -->
+<ellipse cx="850" cy="420" rx="430" ry="410" fill="url(#lamp)" opacity=".22"/>
+<g fill="#ffe0ae" opacity=".75"><circle cx="300" cy="200" r="3"/><circle cx="900" cy="80" r="3"/><circle cx="980" cy="700" r="3"/><circle cx="500" cy="700" r="2"/><circle cx="1450" cy="520" r="3"/></g>
+</svg>
