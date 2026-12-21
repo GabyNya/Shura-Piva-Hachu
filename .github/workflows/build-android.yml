@@ -29,11 +29,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
-            ndk;28.1.13356709
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0 ndk;28.1.13356709'
           accept-android-sdk-licenses: true
       - name: Install Godot and export templates
         shell: bash
@@ -55,6 +51,7 @@ jobs:
       - name: Generate game assets
         run: |
           python3 -m pip install pillow
+          mkdir -p docs
           python3 tools/generate_assets.py
       - name: Test economy
         run: python3 tests/test_economy.py
