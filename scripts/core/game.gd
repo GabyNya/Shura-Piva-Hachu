@@ -62,7 +62,7 @@ func _show_intro_if_needed() -> void:
 func _build_ui() -> void:
 	# Full-bleed illustrated kitchen: interface follows the approved reference layout.
 	var bg := TextureRect.new()
-	bg.texture = load("res://assets/backgrounds/kitchen_scene.svg")
+	bg.texture = load("res://assets/backgrounds/kitchen_pixel.png")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -84,7 +84,8 @@ func _build_ui() -> void:
 	profile_row.add_theme_constant_override("separation", 10)
 	profile.add_child(profile_row)
 	var portrait := TextureRect.new()
-	portrait.texture = load("res://assets/characters/shura_portrait.svg")
+	portrait.texture = load("res://assets/characters/shura_portrait_pixel.png")
+	shura = portrait
 	portrait.custom_minimum_size = Vector2(62, 62)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -129,32 +130,38 @@ func _build_ui() -> void:
 	actions_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	action_box.add_child(actions_title)
 	var beer := Button.new()
-	beer.text = "🍺 Дати пиво"
+	beer.text = "Дати пиво"
+	_set_pixel_icon(beer, 0)
 	_style_button(beer)
 	beer.pressed.connect(_give_beer)
 	action_box.add_child(beer)
 	var feed := Button.new()
-	feed.text = "🍴 Годувати"
+	feed.text = "Годувати"
+	_set_pixel_icon(feed, 2)
 	_style_button(feed)
 	feed.pressed.connect(_feed)
 	action_box.add_child(feed)
 	var play := Button.new()
-	play.text = "🎮 Грати разом"
+	play.text = "Грати разом"
+	_set_pixel_icon(play, 3)
 	_style_button(play)
 	play.pressed.connect(_tap_shura)
 	action_box.add_child(play)
 	var rest := Button.new()
-	rest.text = "☾ Відпочинок"
+	rest.text = "Відпочинок"
+	_set_pixel_icon(rest, 6)
 	_style_button(rest)
 	rest.pressed.connect(_rest_shura)
 	action_box.add_child(rest)
 	var shop := Button.new()
-	shop.text = "♧ Магазин"
+	shop.text = "Магазин"
+	_set_pixel_icon(shop, 4)
 	_style_button(shop)
 	shop.pressed.connect(_open_shop)
 	action_box.add_child(shop)
 	var achievements := Button.new()
-	achievements.text = "🏆 Досягнення"
+	achievements.text = "Досягнення"
+	_set_pixel_icon(achievements, 5)
 	_style_button(achievements)
 	achievements.pressed.connect(func(): _show_status("Досягнення Шури скоро відкриються." ))
 	action_box.add_child(achievements)
@@ -192,6 +199,13 @@ func _build_ui() -> void:
 	_style_button(save)
 	save.pressed.connect(_save_game)
 	time_row.add_child(save)
+
+func _set_pixel_icon(button: Button, cell: int) -> void:
+	var atlas := AtlasTexture.new()
+	atlas.atlas = load("res://assets/ui/ui_icons_pixel.png")
+	atlas.region = Rect2(Vector2((cell % 4) * 64, int(cell / 4) * 64), Vector2(64, 64))
+	button.icon = atlas
+	button.add_theme_constant_override("icon_max_width", 28)
 
 func _show_status(message: String) -> void:
 	if is_instance_valid(status_label):
@@ -259,13 +273,13 @@ func _tap_shura() -> void:
   status_label.text = "Шура: дякую... здається."
  coins += gain
  friendship = mini(10, 1 + int(total_taps / 15))
- shura.texture = load("res://assets/characters/shura_happy.png")
+ shura.texture = load("res://assets/characters/shura_portrait_pixel.png")
  last_line = LINES[randi() % LINES.size()]
  line_label.text = "«%s»  +%.0f" % [last_line, gain]
  _update_labels()
  await get_tree().create_timer(0.35).timeout
  if is_instance_valid(shura):
-  shura.texture = load("res://assets/characters/shura_idle.png")
+  shura.texture = load("res://assets/characters/shura_portrait_pixel.png")
 
 func _feed() -> void:
  if coins < 12:
@@ -275,13 +289,13 @@ func _feed() -> void:
  coins += 20
  if randi() % 8 == 0:
   cherries += 1
- shura.texture = load("res://assets/characters/shura_eat.png")
+ shura.texture = load("res://assets/characters/shura_portrait_pixel.png")
  line_label.text = "«рибка хрумтить — душа радіє»"
  status_label.text = "Шура з'їла сушену рибку. +8 пивкоїнів!"
  _update_labels()
  await get_tree().create_timer(0.8).timeout
  if is_instance_valid(shura):
-  shura.texture = load("res://assets/characters/shura_idle.png")
+  shura.texture = load("res://assets/characters/shura_portrait_pixel.png")
 
 func _open_shop() -> void:
  var dialog := AcceptDialog.new()
