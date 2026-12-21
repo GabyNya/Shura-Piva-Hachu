@@ -6,17 +6,20 @@ import tempfile
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request, send_file
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from werkzeug.utils import secure_filename
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 CONVERTER = BASE_DIR / "ascii_gif_studio.py"
 ALLOWED_EXTENSIONS = {".gif", ".mp4", ".mov", ".webm", ".mkv", ".avi"}
-MAX_DURATION_SECONDS = 20
+MAX_DURATION_SECONDS = 10
 MAX_UPLOAD_BYTES = 30 * 1024 * 1024
 GRADIENTS = {"fire", "cyberpunk", "sunset", "ocean", "vapor", "matrix", "coffee", "gruvbox"}
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
+limiter = Limiter(get_remote_address, app=app, default_limits=[])
 
 
 @app.errorhandler(413)
@@ -44,8 +47,8 @@ def probe_media(path: Path):
         raise ValueError("Не вдалося визначити тривалість файлу.")
     if duration > MAX_DURATION_SECONDS:
         raise ValueError(f"Поки що підтримуються ролики до {MAX_DURATION_SECONDS} секунд. Твій файл: {duration:.1f} с.")
-    if width > 1920 or height > 1920:
-        raise ValueError("Завелика роздільна здатність. Максимум — 1920×1920.")
+    if width > 1280 or height > 1280:
+        raise ValueError("Завелика роздільна здатність. Максимум — 1280×1280.")
     return duration, width, height
 
 
@@ -60,6 +63,7 @@ def health():
 
 
 @app.post("/convert")
+@limiter.limit("5 per hour")
 def convert():
     uploaded = request.files.get("media")
     if not uploaded or not uploaded.filename:
