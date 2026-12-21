@@ -65,6 +65,8 @@ jobs:
           python3 -m pip install pillow
           mkdir -p docs
           python3 tools/generate_assets.py
+      - name: Generate detailed pixel-art visual pack
+        run: python3 tools/generate_pixel_art.py
       - name: Test economy
         run: python3 tests/test_economy.py
       - name: Import project resources
@@ -90,6 +92,16 @@ jobs:
           "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" --headless --path . --export-debug "Android" "build/${APK_NAME}"
       - name: Verify APK
         run: test -s "build/${APK_NAME}"
+      - name: Upload visual preview assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shura-Piva-Hachu-pixel-art-preview
+          path: |
+            assets/backgrounds/kitchen_pixel.png
+            assets/characters/shura_portrait_pixel.png
+            assets/ui/ui_icons_pixel.png
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
