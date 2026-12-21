@@ -1,37 +1,23 @@
-# ASCII Motion — mobile web service
+# ASCII Motion — локальна версія для Windows
 
-The web app wraps the existing ASCII GIF Studio converter with a responsive Ukrainian interface.
+## Швидкий запуск
 
-## Run locally
+1. Завантаж ZIP гілки `ascii-motion-tool` з GitHub та розпакуй його.
+2. Переконайся, що встановлено Python 3.11+ (під час встановлення увімкни **Add Python to PATH**).
+3. Встанови FFmpeg і додай його до PATH. Перевір у CMD командами `python --version` та `ffmpeg -version`.
+4. Двічі натисни `START_ASCII_MOTION.bat` у корені розпакованого репозиторію.
+5. Перший запуск створить ізольоване середовище та встановить залежності. Потім браузер відкриє `http://127.0.0.1:8000`.
 
-Requirements: Docker.
+Наступні запуски — просто подвійний клік по BAT-файлу. Щоб зупинити програму, закрий чорне вікно.
 
-From the repository root:
+## Що змінилося
 
-```bash
-docker build -t ascii-motion -f tools/ascii-motion/Dockerfile .
-docker run --rm -p 8000:8000 -e PORT=8000 ascii-motion
-```
+- Уся обробка виконується на твоєму ПК; відео не завантажується на Render або інший сервер.
+- Прибрані Render-обмеження, ліміт запитів і тайм-аут Gunicorn.
+- Ліміт вхідного файлу — 1 ГБ, тривалість — до 120 секунд. Реальна швидкість залежить від процесора, пам'яті, роздільної здатності та деталізації.
+- Обробка кольорового градієнта прискорена векторизацією NumPy.
+- Результат зберігається як GIF.
 
-Open http://localhost:8000.
+## Важливо
 
-## Deploy on Render
-
-1. Sign in to Render and choose **New → Blueprint**.
-2. Connect this GitHub repository and select branch `ascii-motion-tool`.
-3. Render reads the root `render.yaml` and creates the Docker web service.
-4. When deployment is live, open the Render-provided HTTPS URL on Android.
-
-The service is configured for Render's free web-service tier. Free instances may sleep when idle and take time to wake. They have limited CPU and memory, so this is intended for short, modest-sized clips rather than long/high-resolution video.
-
-## Limits and privacy
-
-- Upload limit: 30 MB.
-- Maximum source duration: 10 seconds.
-- Maximum source dimensions: 1280×1280.
-- Supported inputs: GIF, MP4, MOV, WEBM, MKV, AVI.
-- Output: animated GIF.
-- Each client IP is limited to 5 conversions per hour.
-- Uploaded and generated files are kept in a temporary directory and removed after the response finishes; the app does not keep a user media library.
-
-For a public deployment, add rate limiting and abuse protection before sharing the URL widely. A free shared instance is not suitable for untrusted high-volume traffic.
+Під час першого запуску потрібен інтернет для встановлення Python-пакетів. Після встановлення програма працює локально. Не закривай вікно консолі під час конвертації.
